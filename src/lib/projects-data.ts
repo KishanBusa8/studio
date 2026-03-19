@@ -3,6 +3,32 @@ import type { Project } from '@/types';
 
 export const projectsData: Project[] = [
   {
+    id: 'astro-scope',
+    title: 'Astro Scope',
+    description: 'Unlock your destiny with AstroScope. With Vedic Kundali & Horoscope',
+    longDescription: 'AstroScope – Daily Horoscope, Kundali & Astrology App\n\nAstroScope is your complete Astrology & Horoscope App combining powerful Vedic Astrology (Hindu Jyotish) and modern Western Astrology in one place.\nWhether you want your Daily Horoscope, Tarot, Numerology, detailed Kundali, Panchang, or Zodiac Compatibility — AstroScope gives you accurate and easy-to-understand predictions.\n\nDaily Horoscope & Zodiac Predictions\n\nGet:\nDaily Horoscope\nWeekly Horoscope\nMonthly Horoscope\nYearly Horoscope\nLove Horoscope\nCareer Horoscope\nAvailable for all 12 zodiac signs:\nAries, Taurus, Gemini, Cancer, Leo, Virgo, Libra, Scorpio, Sagittarius, Capricorn, Aquarius & Pisces.\n\nVedic Astrology & Kundali (Janam Kundli)\nGenerate your detailed:\nBirth Chart (Janam Kundli)\nLagna Chart\nDosha Reports\nPlanetary Positions\nDasha & Antardasha\nPerfect for marriage matching & life predictions.\n\nPanchang & Choghadiya\n\nCheck daily:\nTithi\nNakshatra\nYoga\nKarana\nRahu Kaal\nAbhijit Muhurat\nShubh Choghadiya\n\nFind the most auspicious time for:\nMarriage\nBusiness\nTravel\nInvestments\n\nWestern Astrology & Natal Charts\nExplore:\nSun Sign\nMoon Sign\nRising Sign\nPlanetary Houses\nPersonality Analysis\nStrengths & Weaknesses\nUnderstand yourself better with detailed natal charts.\n\nNumerology Insights\nLife Path Number\nDestiny Number\nName Numerology\nLucky Numbers\nLucky Colors\n\nZodiac Compatibility\n\nCheck love compatibility and relationship match for all zodiac signs.\n\nDaily Tarot Reading\nDraw a daily tarot card and receive instant spiritual guidance.\n\nWhy Choose AstroScope?\nAccurate Horoscope Predictions\nVedic + Western Astrology in One App\nEasy-to-Use Interface\nFree Astrology Reports\nRegular Updates\n\nDownload AstroScope – Astrology & Horoscope App now and unlock your destiny today!',
+    technologies: ['Flutter', 'FastAPi', 'Python', 'Swiss Ephemeris'],
+    imageUrl: '/astro_logo.png',
+    imageHint: 'App interface',
+    gallery: [
+      { url: '/astro_1.png', hint: 'Calender/Panchang' },
+      { url: '/astro_2.png', hint: 'App Menus' },
+      { url: '/astro_3.png', hint: 'Choghadiya' },
+      { url: '/astro_4.png', hint: 'Wstern Horoscope' },
+      { url: '/astro_5.png', hint: 'Kundali Chart' },
+      { url: '/astro_6.png', hint: 'Numerology' },
+      { url: '/astro_7.png', hint: 'Tarot' },
+      { url: '/astro_8.png', hint: 'TarotCard' },
+      { url: '/astro_9.png', hint: 'Compatibility' },
+      { url: '/astro_10.png', hint: 'Celestial' },
+      { url: '/astro_11.png', hint: 'Auspicious Time' },
+
+    ],
+    links: [
+      { id: '1', name: 'Astro Scope App', url: 'https://play.google.com/store/apps/details?id=com.app.mark_astrology' },
+    ]
+  },
+  {
     id: 'doctor-garage',
     title: 'Doctor Garage',
     description: 'Spearheaded the development and enhancement of the Doctor Garage User and Mechanic Mobile Apps, Backend Service and Admin Panle, ensuring seamless user experience and high performance across multiple devices while building supporting backend services.',
@@ -11,23 +37,23 @@ export const projectsData: Project[] = [
     imageUrl: '/dg_logo.png',
     imageHint: 'logistics app interface',
     gallery: [
-        { url: '/DG_10.png', hint: 'Admin Dashboard' },
-        { url: '/DG_9.png', hint: 'Analytics' },
-        { url: '/DG_11.png', hint: 'All Bokkings' },
-        { url: '/DG_12.png', hint: 'Booking Details' },
-        { url: '/DG_1.jpeg', hint: 'User Dashbord' },
-        { url: '/DG_2.jpeg', hint: 'User Bookings' },
-        { url: '/DG_3.jpeg', hint: 'User Dashbord' },
-        { url: '/DG_4.jpeg', hint: 'Vehicle Management' },
-        { url: '/DG_5.jpeg', hint: 'Vehicle Dashbord' },
-        { url: '/DG_6.jpeg', hint: 'Package Details Page' },
-        { url: '/DG_7.jpeg', hint: 'Book Service' },
-        { url: '/DG_8.jpeg', hint: 'Cart Screeb' },
-        
+      { url: '/DG_10.png', hint: 'Admin Dashboard' },
+      { url: '/DG_9.png', hint: 'Analytics' },
+      { url: '/DG_11.png', hint: 'All Bokkings' },
+      { url: '/DG_12.png', hint: 'Booking Details' },
+      { url: '/DG_1.jpeg', hint: 'User Dashbord' },
+      { url: '/DG_2.jpeg', hint: 'User Bookings' },
+      { url: '/DG_3.jpeg', hint: 'User Dashbord' },
+      { url: '/DG_4.jpeg', hint: 'Vehicle Management' },
+      { url: '/DG_5.jpeg', hint: 'Vehicle Dashbord' },
+      { url: '/DG_6.jpeg', hint: 'Package Details Page' },
+      { url: '/DG_7.jpeg', hint: 'Book Service' },
+      { url: '/DG_8.jpeg', hint: 'Cart Screeb' },
+
     ],
     links: [
-       {id: '1', name: 'Doctor Garage App', url: 'https://play.google.com/store/apps/details?id=com.doctor.garage.app'},
-       {id: '2', name: 'Doctor Garage Web App', url: 'https://doorstep.doctorgarage.in'},
+      { id: '1', name: 'Doctor Garage App', url: 'https://play.google.com/store/apps/details?id=com.doctor.garage.app' },
+      { id: '2', name: 'Doctor Garage Web App', url: 'https://doorstep.doctorgarage.in' },
     ]
   },
   {
@@ -37,18 +63,18 @@ export const projectsData: Project[] = [
     longDescription: 'Meet Up is a flex work and meeting space with open desk spaces, private meeting pods, conference and meeting halls and an inbuilt café; all located in Al Araimi Boulevard.\n\nMeet Up is designed to provide professionals and students with the opportunity to meet, work and study in a productive, convenient, and comfortable environment. \n\nOur easy-to-use app allows you to:\n✅ Book a meeting room or study space in seconds\n💻 Access open desk spaces, private meeting pods, conference and meeting halls\n🍴 Enjoy an inbuilt café\n🔍 Find the perfect space for your needs\n\nWhether you’re a professional, a student, or just need a space to work, Meet Up has you covered. Book your next meeting or study space today!',
     technologies: ['Flutter', 'Dart', 'Firebase', 'Firestore', 'Firebase Cloud Functions', 'REST APIs'],
     imageUrl: '/meetup_logo.jpeg',
-    imageHint: 'Meeting & Study Spaces App',      
+    imageHint: 'Meeting & Study Spaces App',
     gallery: [
-        { url: '/meetup_1.png', hint: 'Welcome Screen' },
-        { url: '/meetup_2.png', hint: 'Login & Register Screen' },
-        { url: '/meetup_3.png', hint: 'Home Screen' },
-        { url: '/meetup_4.png', hint: 'Room Details Screen' },
-        { url: '/meetup_5.png', hint: 'Check Available Slots/Booking Screebn' },
-        { url: '/meetup_6.png', hint: 'Review/Cart Screen' },
-        { url: '/meetup_7.png', hint: 'Profile Screen' },
+      { url: '/meetup_1.png', hint: 'Welcome Screen' },
+      { url: '/meetup_2.png', hint: 'Login & Register Screen' },
+      { url: '/meetup_3.png', hint: 'Home Screen' },
+      { url: '/meetup_4.png', hint: 'Room Details Screen' },
+      { url: '/meetup_5.png', hint: 'Check Available Slots/Booking Screebn' },
+      { url: '/meetup_6.png', hint: 'Review/Cart Screen' },
+      { url: '/meetup_7.png', hint: 'Profile Screen' },
     ],
     links: [
-       {id: '1', name: 'Website', url: 'https://meetup.me'},
+      { id: '1', name: 'Website', url: 'https://meetup.me' },
     ]
   },
   {
@@ -58,27 +84,27 @@ export const projectsData: Project[] = [
     longDescription: 'Cia Pyrotech Inventory App is a dedicated internal-use application designed to simplify billing, barcoding, and inventory management for retail and warehouse operations.Built for internal store management, this app ensures accurate tracking of stock, smooth billing, and real-time barcode generation all in one place. With a clean interface and efficient features, it helps store teams focus on operations without the need for complex systems or external integrations.',
     technologies: ['Flutter', 'Dart', 'REST APIs'],
     imageUrl: '/cia_logo.png',
-    imageHint: 'Inventory & Billing App',      
+    imageHint: 'Inventory & Billing App',
     gallery: [
-        { url: '/cia_dashboard.png', hint: 'Dashboard' },
-        { url: '/cia_parties.png', hint: 'Billing' },
-        { url: '/cia_party_details.png', hint: 'Party Details' },
-        { url: '/cia_items.png', hint: 'Barcode Generation' },
-        { url: '/cia_items_details.png', hint: 'Items Details' },
-        { url: '/cia_items_details_2.png', hint: 'Items Details 2' },
-        { url: '/cia_add_items.png', hint: 'Add Items' },
-        { url: '/cia_pendig_payment_summary.png', hint: 'Pending Payment Summary' },
-        { url: '/cia_sales_summary.png', hint: 'Sales Summary' },
-        { url: '/cia_payment_methods.png', hint: 'Payment Methods' },
-        { url: '/cia_reports.png', hint: 'Reports' },
-        { url: '/cia_category_report.png', hint: 'Category Report' },
-        { url: '/cia_category_chart_report.png', hint: 'Category Chart Report' },
+      { url: '/cia_dashboard.png', hint: 'Dashboard' },
+      { url: '/cia_parties.png', hint: 'Billing' },
+      { url: '/cia_party_details.png', hint: 'Party Details' },
+      { url: '/cia_items.png', hint: 'Barcode Generation' },
+      { url: '/cia_items_details.png', hint: 'Items Details' },
+      { url: '/cia_items_details_2.png', hint: 'Items Details 2' },
+      { url: '/cia_add_items.png', hint: 'Add Items' },
+      { url: '/cia_pendig_payment_summary.png', hint: 'Pending Payment Summary' },
+      { url: '/cia_sales_summary.png', hint: 'Sales Summary' },
+      { url: '/cia_payment_methods.png', hint: 'Payment Methods' },
+      { url: '/cia_reports.png', hint: 'Reports' },
+      { url: '/cia_category_report.png', hint: 'Category Report' },
+      { url: '/cia_category_chart_report.png', hint: 'Category Chart Report' },
     ],
     links: [
-       {id: '1', name: 'Mobile App', url: 'https://play.google.com/store/apps/details?id=com.app.cia.pyrotech.inventory'},
+      { id: '1', name: 'Mobile App', url: 'https://play.google.com/store/apps/details?id=com.app.cia.pyrotech.inventory' },
     ]
   },
-   {
+  {
     id: 'ecom-telco',
     title: 'Ecomtelco',
     description: 'Lead Flutter Developer in this ecommorce mobile applications',
@@ -98,9 +124,9 @@ export const projectsData: Project[] = [
       { url: '/ecom_9.jpeg', hint: 'All/Add Products' },
     ],
     links: [
-        {id: '1', name: 'User App', url: 'https://play.google.com/store/apps/details?id=com.ecomtelco.app'},
-        {id: '2', name: 'Vendor App', url: 'https://play.google.com/store/apps/details?id=com.ecomtelco.app.vendor'},
-        {id: '3', name: 'Admin App', url: 'https://play.google.com/store/apps/details?id=com.ecomtelco.app.admin'},
+      { id: '1', name: 'User App', url: 'https://play.google.com/store/apps/details?id=com.ecomtelco.app' },
+      { id: '2', name: 'Vendor App', url: 'https://play.google.com/store/apps/details?id=com.ecomtelco.app.vendor' },
+      { id: '3', name: 'Admin App', url: 'https://play.google.com/store/apps/details?id=com.ecomtelco.app.admin' },
     ]
   },
   {
@@ -112,15 +138,15 @@ export const projectsData: Project[] = [
     imageUrl: '/where2_logo.webp',
     imageHint: 'AI vision interface',
     gallery: [
-        { url: '/where2_1.jpeg', hint: 'Description' },
-        { url: '/where2_2.jpeg', hint: 'Spots near you' },
-        { url: '/where2_3.jpeg', hint: 'All Places/Spots' },
-        { url: '/where2_4.jpeg', hint: 'Place/Spot Details' },
-        { url: '/where2_5.jpeg', hint: 'Personalizations' },
-        { url: '/where2_6.jpeg', hint: 'Tap In!' },
+      { url: '/where2_1.jpeg', hint: 'Description' },
+      { url: '/where2_2.jpeg', hint: 'Spots near you' },
+      { url: '/where2_3.jpeg', hint: 'All Places/Spots' },
+      { url: '/where2_4.jpeg', hint: 'Place/Spot Details' },
+      { url: '/where2_5.jpeg', hint: 'Personalizations' },
+      { url: '/where2_6.jpeg', hint: 'Tap In!' },
     ],
     links: [
-        {id: '1', name: '.Where2 App', url: 'https://play.google.com/store/apps/details?id=com.packsinternational.where2app&gl=DE'},
+      { id: '1', name: '.Where2 App', url: 'https://play.google.com/store/apps/details?id=com.packsinternational.where2app&gl=DE' },
     ]
   },
   {
@@ -132,13 +158,13 @@ export const projectsData: Project[] = [
     imageUrl: '/inside_3.jpeg',
     imageHint: 'AI vision interface',
     gallery: [
-        { url: '/inside_1.jpeg', hint: 'Splash Screen' },
-        { url: '/inside_2.jpeg', hint: 'Home Screen' },
-        { url: '/inside_3.jpeg', hint: 'Meditation' },
-        { url: '/inside_4.jpeg', hint: 'Notifications' },
+      { url: '/inside_1.jpeg', hint: 'Splash Screen' },
+      { url: '/inside_2.jpeg', hint: 'Home Screen' },
+      { url: '/inside_3.jpeg', hint: 'Meditation' },
+      { url: '/inside_4.jpeg', hint: 'Notifications' },
     ],
     links: [
-        {id: '1', name: 'Inside App', url: 'https://apps.apple.com/in/app/inside-mindfulness-meditation/id6451197789'},
+      { id: '1', name: 'Inside App', url: 'https://apps.apple.com/in/app/inside-mindfulness-meditation/id6451197789' },
     ]
   },
   {
@@ -146,17 +172,17 @@ export const projectsData: Project[] = [
     title: 'Dorfy App',
     description: 'Lead Mobile App Developer',
     longDescription: 'Dorfy is a fun app, powered with Artificial Intelligence and next-generation emotion detection that will make funny faces of your face from the camera and if you will laugh or even smile slight, Al will detect and you will lose.\n\nHere is where the fun begin\nFind up to 15+ different stages and 5+ different badges along with the attention and excitement levels in each stage. As There is nothing to sneeze at, so when you are ready to tussle your belly laugh, Dorfy will see if you can hold your smile or not. If you do you win or else you lose.Play multiple levels and earn a badge every time you cross a level. Increase your score by playing multiple stages and get closer to winning by increasing your score.\n\nIntegrate unity with flutter for the game play.',
-    technologies: ['Flutter', 'Dart','Unity With Flutter Integration',],
+    technologies: ['Flutter', 'Dart', 'Unity With Flutter Integration',],
     imageUrl: '/dorfy_logo.webp',
     imageHint: 'AI vision interface',
     gallery: [
-        { url: '/dorfy_1.webp', hint: 'Challange Dashboard' },
-        { url: '/dorfy_2.webp', hint: 'Take Challange' },
-        { url: '/dorfy_3.webp', hint: 'Reward' },
-        { url: '/dorfy_4.webp', hint: 'Achievements' },
+      { url: '/dorfy_1.webp', hint: 'Challange Dashboard' },
+      { url: '/dorfy_2.webp', hint: 'Take Challange' },
+      { url: '/dorfy_3.webp', hint: 'Reward' },
+      { url: '/dorfy_4.webp', hint: 'Achievements' },
     ],
     links: [
-      {id: '1', name: 'Mobile App', url: 'https://apps.apple.com/in/app/dorfy/id1589431999'},
+      { id: '1', name: 'Mobile App', url: 'https://apps.apple.com/in/app/dorfy/id1589431999' },
     ]
   },
   {
@@ -164,20 +190,20 @@ export const projectsData: Project[] = [
     title: 'Receipts and Returns',
     description: 'Lead Full Stack Developer',
     longDescription: '• Paperless Receipt Transaction\n• Easy Returns (Paperless)\n• Store wise Receipt Management\n• As per rules last possible return dates (Approx)\n• Can access whole invoice or Receipts on mobile as submitted Images\n• Unlimited Bar Code scan and store facility\n• Share receipts with partner/family for easy Receipts or Returns management.\n• Create a Common daily shopping list and get real-time status and add and edit facility.\n• Easy Search Option available, no need to go through all receipts.\n• Can do price comparisons for the same product at different stores.',
-    technologies: ['Flutter', 'Dart','Flutter Web', 'Firebase', 'Firestore', 'Firebase Cloud Functions', 'Firebase Realtime Database'],
+    technologies: ['Flutter', 'Dart', 'Flutter Web', 'Firebase', 'Firestore', 'Firebase Cloud Functions', 'Firebase Realtime Database'],
     imageUrl: '/receipt_logo.png',
     imageHint: 'AI vision interface',
     gallery: [
-        { url: '/receipt_1.webp', hint: 'Dashboard' },
-        { url: '/receipt_2.webp', hint: 'All Receipts' },
-        { url: '/receipt_3.webp', hint: 'Receipt Details' },
-        { url: '/receipt_4.webp', hint: 'Shopping List' },
-        { url: '/receipt_5.webp', hint: 'Reports' },
+      { url: '/receipt_1.webp', hint: 'Dashboard' },
+      { url: '/receipt_2.webp', hint: 'All Receipts' },
+      { url: '/receipt_3.webp', hint: 'Receipt Details' },
+      { url: '/receipt_4.webp', hint: 'Shopping List' },
+      { url: '/receipt_5.webp', hint: 'Reports' },
 
     ],
     links: [
-        {id: '1', name: 'Mobile App', url: 'https://play.google.com/store/apps/details?id=com.rrr.app&hl=en-IN'},
-        {id: '2', name: 'Web App', url: 'https://rrr-app.com/'},
+      { id: '1', name: 'Mobile App', url: 'https://play.google.com/store/apps/details?id=com.rrr.app&hl=en-IN' },
+      { id: '2', name: 'Web App', url: 'https://rrr-app.com/' },
 
     ]
   },
@@ -186,18 +212,18 @@ export const projectsData: Project[] = [
     title: 'ACT Examps',
     description: 'Lead Full Stack Developer',
     longDescription: '\n- The ACT Exam app is a simple app for Reading and practicing quiz questions.\n- User can create an offline test for practice.\n- Dark and light mode.\n- Offline hive database used for database management.\n- Admob and In-app purchase integrated.\n- Getx used for Statemanegement.',
-    technologies: ['Flutter', 'Dart','Flutter Web', 'Hive Local database',],
+    technologies: ['Flutter', 'Dart', 'Flutter Web', 'Hive Local database',],
     imageUrl: '/act_1.jpeg',
     imageHint: 'AI vision interface',
     gallery: [
-        { url: '/act_1.jpeg', hint: 'Splash Screen' },
-        { url: '/act_2.jpeg', hint: 'Home/Read' },
-        { url: '/act_3.jpeg', hint: 'Home/Practice' },
-        { url: '/act_4.jpeg', hint: 'Build Exam/Test' },
-        { url: '/act_5.jpeg', hint: 'Test Levels Dashboard' },
-        { url: '/act_6.jpeg', hint: 'Quiz' },
-        { url: '/act_7.jpeg', hint: 'Test Levels Progress' },
-        { url: '/act_8.jpeg', hint: 'Choose Answer' },
+      { url: '/act_1.jpeg', hint: 'Splash Screen' },
+      { url: '/act_2.jpeg', hint: 'Home/Read' },
+      { url: '/act_3.jpeg', hint: 'Home/Practice' },
+      { url: '/act_4.jpeg', hint: 'Build Exam/Test' },
+      { url: '/act_5.jpeg', hint: 'Test Levels Dashboard' },
+      { url: '/act_6.jpeg', hint: 'Quiz' },
+      { url: '/act_7.jpeg', hint: 'Test Levels Progress' },
+      { url: '/act_8.jpeg', hint: 'Choose Answer' },
     ],
     links: [
 
@@ -209,37 +235,37 @@ export const projectsData: Project[] = [
     title: 'Tapobhumi Praneta',
     description: 'This APP is for individual use for the information about Guruji’s daily update',
     longDescription: 'Vihar Update (Daily update of engagements):\nThis feature of the App updates the users and sends information on where-about & Important engagements of the Jain monk’s day with time and location.\n\nCalendar:\nThe auspicious days such as festivals, events and celebrations of the Jain community is highlighted in the calendar.\nDainik Dairy (Daily Calendar):It provides a daily in-sight into the routine activities.\n\nE-book:\nThis is a collection of religious Jain books, journals, articles & magazines that are recommended for enlightenment about the religion.\n\nShankha Samadhan (Enquiries answered):\nThis convenient feature is to help and assist users to clear doubts and answer their problems by the guruji.\n\nGallery:\nIt consists of photos, videos and other multimedia uploaded on their YouTube channel & featured channels.\n\nAaj Ka Niyam (Oath for Today):\nThis feature takes into account the oath for the day and help users follow it.',
-    technologies: ['Flutter', 'Dart','Firebase', 'Firestore', 'Firebase Cloud Functions', 'REST APIs', 'Push Notifications'],
+    technologies: ['Flutter', 'Dart', 'Firebase', 'Firestore', 'Firebase Cloud Functions', 'REST APIs', 'Push Notifications'],
     imageUrl: '/tp_logo.png',
     imageHint: 'Tapobhumi Praneta App',
     gallery: [
-        { url: '/tp_1.jpg', hint: 'Welcome Screen' },
-        { url: '/tp_2.jpg', hint: 'Vihar Update' },
-        { url: '/tp_3.jpg', hint: 'Ebook' },
-        { url: '/tp_4.jpg', hint: 'Shankha Samadhan' },
-        { url: '/tp_5.jpg', hint: 'Gallery' },
-        { url: '/tp_7.jpg', hint: 'Gallery 2' },
-        { url: '/tp_8.jpg', hint: 'Aaj Ka Niyam' },
+      { url: '/tp_1.jpg', hint: 'Welcome Screen' },
+      { url: '/tp_2.jpg', hint: 'Vihar Update' },
+      { url: '/tp_3.jpg', hint: 'Ebook' },
+      { url: '/tp_4.jpg', hint: 'Shankha Samadhan' },
+      { url: '/tp_5.jpg', hint: 'Gallery' },
+      { url: '/tp_7.jpg', hint: 'Gallery 2' },
+      { url: '/tp_8.jpg', hint: 'Aaj Ka Niyam' },
     ],
     links: [
-        {id: '1', name: 'Tapobhumi Praneta App', url: 'https://play.google.com/store/apps/details?id=com.tapobhumi.user&hl=en_IN'},
+      { id: '1', name: 'Tapobhumi Praneta App', url: 'https://play.google.com/store/apps/details?id=com.tapobhumi.user&hl=en_IN' },
     ]
   },
-  
+
   {
     id: 'despatchy',
     title: 'Despatchy',
     description: 'Lead Full Stack Developer',
     longDescription: 'A new app has been designed to take the hassle and paperwork out of transport management for businesses. The app, which is free to download on both iOS and Android, allows businesses to track their vehicles in real-time, get ETA updates for deliveries, and even provides a route planner to help avoid traffic jams. This is a huge boon for businesses who rely on transport to move goods around, and it could potentially save them a lot of money in the long run. The app has been designed with ease-of-use in mind, and it only takes a few minutes to set up. So if you’re looking for a way to streamline your logistics, this is definitely worth checking out.\n\nWhat is the app?\nThe app is a complete logistics and transport management app. It enables users to manage their logistics and transport operations from a central location. The app provides users with real-time visibility of their assets, shipments, and deliveries. The app also allows users to track and monitor their fleet vehicles in real time.\n\nWhat can the app do?\nThe app offers a complete logistics and transport management solution that helps companies to optimize their operations, reduce costs and improve customer service. It provides real-time visibility of the entire supply chain, from suppliers to customers, and enables collaboration between all stakeholders. The app also offers a suite of powerful tools to manage inventory, track shipments, and monitor performance.\n\nHow to use the app?\nAssuming you would like content for a “How to Use” section for a logistics and transport management app:\n\nIf you’re in the business of moving people or things from one place to another, then you know that logistics and transportation management is a complex and difficult process. There are a lot of factors to consider, from route planning to vehicle maintenance to customer service. And if you don’t have a good system in place, it can be easy to lose track of everything and make mistakes that can cost you time and money.\n\nThat’s where a good logistics and transport management app can come in handy. With the right app, you can streamline your operations, keep track of all your vehicles and drivers, and provide excellent customer service. In this article, we’ll take a look at some of the best logistics and transport management apps on the market and give you some tips on how to choose the right one for your business.\n\nFirst, let’s take a look at some of the features that a good logistics and transport management app should have:\n\n– GPS tracking: This is one of the most important features for any transportation company. You need to be able to track your vehicles in real-time so that you can see where they are at all times. This way, if there are any delays or problems, you can quickly dispatch another vehicle or driver to get things back on track.\n\n– Vehicle maintenance: Another important feature for transportation companies is vehicle maintenance',
-    technologies: ['Flutter', 'Dart','Node.JS',],
+    technologies: ['Flutter', 'Dart', 'Node.JS',],
     imageUrl: '/despatchy_1.jpeg',
     imageHint: 'AI vision interface',
     gallery: [
-        { url: '/despatchy_1.jpeg', hint: 'Load Details' },
-        { url: '/despatchy_2.jpeg', hint: 'Time Sheet' },
-        { url: '/despatchy_3.jpeg', hint: 'Home Dashboard' },
-        { url: '/despatchy_4.jpeg', hint: 'Active Job Page' },
-        { url: '/despatchy_5.jpeg', hint: 'My Jobs' },
+      { url: '/despatchy_1.jpeg', hint: 'Load Details' },
+      { url: '/despatchy_2.jpeg', hint: 'Time Sheet' },
+      { url: '/despatchy_3.jpeg', hint: 'Home Dashboard' },
+      { url: '/despatchy_4.jpeg', hint: 'Active Job Page' },
+      { url: '/despatchy_5.jpeg', hint: 'My Jobs' },
 
     ],
     links: [
@@ -256,14 +282,14 @@ export const projectsData: Project[] = [
     imageUrl: '/hire_logo.jpeg',
     imageHint: 'AI vision interface',
     gallery: [
-        { url: '/hire_1.jpeg', hint: 'Find Bike Station' },
-        { url: '/hire_2.jpeg', hint: 'Select Bike' },
-        { url: '/hire_3.jpeg', hint: 'Select Plan' },
-        { url: '/hire_4.jpeg', hint: 'Wallet' },
-        { url: '/hire_5.jpeg', hint: 'Report Problem' },
+      { url: '/hire_1.jpeg', hint: 'Find Bike Station' },
+      { url: '/hire_2.jpeg', hint: 'Select Bike' },
+      { url: '/hire_3.jpeg', hint: 'Select Plan' },
+      { url: '/hire_4.jpeg', hint: 'Wallet' },
+      { url: '/hire_5.jpeg', hint: 'Report Problem' },
     ],
     links: [
-      {id: '1', name: 'Mobile App', url: 'https://apps.apple.com/in/app/hire-e-bike/id1629227630'},
+      { id: '1', name: 'Mobile App', url: 'https://apps.apple.com/in/app/hire-e-bike/id1629227630' },
     ]
   },
 ];
