@@ -1,9 +1,7 @@
 "use client";
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Calendar, MapPin, Building2, Award, Users, TrendingUp, Code2, Smartphone, Server } from 'lucide-react';
+import { Calendar, MapPin, Building2, Award, Smartphone, Code2, Server } from 'lucide-react';
 import { useState } from 'react';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 
 interface Experience {
   id: string;
@@ -73,9 +71,9 @@ const experiences: Experience[] = [
 ];
 
 const typeColors = {
-  'full-time': 'bg-green-500',
-  'freelance': 'bg-blue-500',
-  'contract': 'bg-purple-500'
+  'full-time': { bg: 'bg-neon-green/10', text: 'text-neon-green', border: 'border-neon-green/20', dot: 'bg-neon-green' },
+  'freelance': { bg: 'bg-primary/10', text: 'text-primary', border: 'border-primary/20', dot: 'bg-primary' },
+  'contract': { bg: 'bg-neon-purple/10', text: 'text-neon-purple', border: 'border-neon-purple/20', dot: 'bg-neon-purple' },
 };
 
 const typeLabels = {
@@ -88,113 +86,124 @@ export default function ExperienceSection() {
   const [selectedExperience, setSelectedExperience] = useState<string | null>(null);
 
   return (
-    <section id="experience" className="py-16 md:py-24 bg-gradient-to-br from-background to-secondary/20 animate-section-slide-up relative" style={{ animationDelay: '0.6s' }}>
-      {/* Background Pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(120,119,198,0.1),transparent_50%)]"></div>
-      
+    <section id="experience" className="py-20 md:py-28 relative">
+      {/* Background */}
+      <div className="absolute inset-0 bg-grid-scifi opacity-20 pointer-events-none" />
+
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            Professional Experience
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            My journey in software development, showcasing growth from junior developer to senior full-stack mobile expert.
-          </p>
-        </div>
+        <ScrollReveal>
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-headline font-bold mb-4 tracking-wider">
+              <span className="bg-gradient-to-r from-primary via-accent to-neon-purple bg-clip-text text-transparent">
+                Professional Experience
+              </span>
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto font-body">
+              My journey in software development, showcasing growth from junior developer to senior full-stack mobile expert.
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* Timeline */}
-        <div className="relative">
-          {/* Timeline Line */}
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary/50 to-accent/50 transform -translate-x-1/2"></div>
-          
-          <div className="space-y-12">
+        <div className="relative max-w-4xl mx-auto">
+          {/* Neon timeline line */}
+          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2px] transform -translate-x-1/2">
+            <div className="h-full bg-gradient-to-b from-primary/50 via-accent/30 to-primary/50 rounded-full" />
+            {/* Animated glow on the line */}
+            <div
+              className="absolute top-0 left-0 w-full h-20 bg-gradient-to-b from-primary to-transparent rounded-full opacity-60"
+              style={{ animation: 'scan-line 5s linear infinite' }}
+            />
+          </div>
+
+          <div className="space-y-16">
             {experiences.map((experience, index) => {
               const isSelected = selectedExperience === experience.id;
               const isEven = index % 2 === 0;
-              
+              const colors = typeColors[experience.type];
+
               return (
-                <div 
-                  key={experience.id}
-                  className={`relative flex items-center ${
-                    isEven ? 'md:flex-row' : 'md:flex-row-reverse'
-                  }`}
-                >
-                  {/* Timeline Dot */}
-                  <div className="absolute left-4 md:left-1/2 w-4 h-4 bg-primary rounded-full border-4 border-background transform -translate-x-1/2 z-10"></div>
-                  
-                  {/* Content Card */}
-                  <div className={`ml-12 md:ml-0 md:w-5/12 ${isEven ? 'md:mr-auto md:pr-8' : 'md:ml-auto md:pl-8'}`}>
-                    <Card 
-                      className={`group hover:shadow-xl transform transition-all duration-300 ease-out cursor-pointer ${
-                        isSelected ? 'scale-105 shadow-2xl border-primary/50' : 'hover:scale-102'
-                      }`}
-                      onClick={() => setSelectedExperience(isSelected ? null : experience.id)}
-                    >
-                      <CardHeader className="pb-4">
-                        <div className="flex items-start justify-between mb-3">
+                <ScrollReveal key={experience.id} variant={isEven ? 'fadeLeft' : 'fadeRight'} delay={index * 200}>
+                  <div
+                    className={`relative flex items-start ${
+                      isEven ? 'md:flex-row' : 'md:flex-row-reverse'
+                    }`}
+                  >
+                    {/* Timeline dot */}
+                    <div className="absolute left-4 md:left-1/2 w-4 h-4 transform -translate-x-1/2 z-10">
+                      <div className={`w-full h-full rounded-full ${colors.dot} animate-neon-pulse`} />
+                      <div className={`absolute inset-0 rounded-full ${colors.dot} animate-energy-ring opacity-50`} />
+                    </div>
+
+                    {/* Card */}
+                    <div className={`ml-12 md:ml-0 md:w-5/12 ${isEven ? 'md:mr-auto md:pr-10' : 'md:ml-auto md:pl-10'}`}>
+                      <div
+                        className={`group glass-card rounded-xl p-6 cursor-pointer transition-all duration-500 ${
+                          isSelected ? 'neon-border scale-[1.02]' : 'neon-glow-hover'
+                        }`}
+                        onClick={() => setSelectedExperience(isSelected ? null : experience.id)}
+                      >
+                        {/* Header */}
+                        <div className="flex items-start justify-between mb-4">
                           <div className="flex items-center gap-3">
-                            <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors duration-300">
-                              <experience.icon className="w-6 h-6 text-primary" />
+                            <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/15 transition-colors">
+                              <experience.icon className="w-5 h-5 text-primary" />
                             </div>
                             <div>
-                              <CardTitle className="font-headline text-lg text-primary/90 group-hover:text-primary transition-colors duration-300">
+                              <h3 className="font-headline text-base font-semibold text-primary/90 tracking-wide">
                                 {experience.title}
-                              </CardTitle>
-                              <div className="flex items-center gap-2 mt-1">
-                                <Building2 className="w-4 h-4 text-muted-foreground" />
-                                <span className="text-sm text-muted-foreground">{experience.company}</span>
+                              </h3>
+                              <div className="flex items-center gap-1.5 mt-0.5">
+                                <Building2 className="w-3 h-3 text-muted-foreground" />
+                                <span className="text-xs text-muted-foreground font-body">{experience.company}</span>
                               </div>
                             </div>
                           </div>
-                          <Badge 
-                            variant="outline" 
-                            className={`text-xs ${typeColors[experience.type]} text-white border-0`}
-                          >
+                          <span className={`px-2 py-0.5 text-[10px] font-code tracking-wider uppercase rounded-md ${colors.bg} ${colors.text} ${colors.border} border`}>
                             {typeLabels[experience.type]}
-                          </Badge>
+                          </span>
                         </div>
-                        
-                        <div className="flex items-center gap-4 text-sm text-muted-foreground">
+
+                        {/* Meta */}
+                        <div className="flex items-center gap-4 text-xs text-muted-foreground mb-4 font-code">
                           <div className="flex items-center gap-1">
-                            <Calendar className="w-4 h-4" />
+                            <Calendar className="w-3 h-3 text-primary/50" />
                             <span>{experience.duration}</span>
                           </div>
                           <div className="flex items-center gap-1">
-                            <MapPin className="w-4 h-4" />
+                            <MapPin className="w-3 h-3 text-primary/50" />
                             <span>{experience.location}</span>
                           </div>
                         </div>
-                      </CardHeader>
 
-                      <CardContent className="pt-0">
-                        <p className="text-foreground/80 mb-4 leading-relaxed">
+                        {/* Description */}
+                        <p className="text-foreground/60 text-sm mb-4 leading-relaxed font-body">
                           {experience.description}
                         </p>
-                        
-                        {/* Technologies */}
-                        <div className="flex flex-wrap gap-2 mb-4">
+
+                        {/* Tech */}
+                        <div className="flex flex-wrap gap-1.5 mb-3">
                           {experience.technologies.map((tech) => (
-                            <Badge 
-                              key={tech} 
-                              variant="secondary" 
-                              className="text-xs bg-primary/10 text-primary hover:bg-primary/20 transition-colors duration-200"
+                            <span
+                              key={tech}
+                              className="px-2 py-0.5 text-[10px] font-code tracking-wider rounded-md bg-primary/5 text-primary/60 border border-primary/10"
                             >
                               {tech}
-                            </Badge>
+                            </span>
                           ))}
                         </div>
 
-                        {/* Achievements - Show on selection */}
+                        {/* Achievements (expandable) */}
                         {isSelected && (
-                          <div className="space-y-3 pt-4 border-t border-border/50">
-                            <div className="flex items-center gap-2 text-sm font-medium text-primary">
-                              <Award className="w-4 h-4" />
+                          <div className="pt-4 border-t border-primary/10 space-y-3 animate-fade-in">
+                            <div className="flex items-center gap-2 text-xs font-headline text-primary tracking-wider uppercase">
+                              <Award className="w-3 h-3" />
                               Key Achievements
                             </div>
                             <ul className="space-y-2">
                               {experience.achievements.map((achievement, idx) => (
-                                <li key={idx} className="flex items-start gap-2 text-sm text-foreground/80">
-                                  <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0"></div>
+                                <li key={idx} className="flex items-start gap-2 text-sm text-foreground/60 font-body">
+                                  <div className="w-1 h-1 bg-accent rounded-full mt-2 flex-shrink-0" />
                                   <span>{achievement}</span>
                                 </li>
                               ))}
@@ -202,18 +211,14 @@ export default function ExperienceSection() {
                           </div>
                         )}
 
-                        {/* Expand/Collapse Button */}
-                        <Button 
-                          variant="ghost" 
-                          size="sm" 
-                          className="mt-4 text-primary hover:text-primary/80"
-                        >
-                          {isSelected ? 'Show Less' : 'Show More'}
-                        </Button>
-                      </CardContent>
-                    </Card>
+                        {/* Toggle */}
+                        <button className="mt-3 text-xs font-code text-primary/50 hover:text-primary tracking-wider uppercase transition-colors">
+                          {isSelected ? '[ — Collapse ]' : '[ + Expand ]'}
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                </div>
+                </ScrollReveal>
               );
             })}
           </div>
@@ -221,4 +226,4 @@ export default function ExperienceSection() {
       </div>
     </section>
   );
-} 
+}
