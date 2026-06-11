@@ -3,13 +3,14 @@ import { projectsData } from '@/lib/projects-data';
 import ProjectDetailsClient from './ProjectDetailsClient';
 
 type ProjectPageProps = {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 };
 
-export default function ProjectPage({ params }: ProjectPageProps) {
-  const project = projectsData.find((p) => p.id === params.id);
+export default async function ProjectPage({ params }: ProjectPageProps) {
+  const resolvedParams = await params;
+  const project = projectsData.find((p) => p.id === resolvedParams.id);
 
   if (!project) {
     notFound();

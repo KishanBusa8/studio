@@ -2,9 +2,9 @@ import { Metadata } from 'next';
 import SEOHead from '@/components/ui/SEOHead';
 
 interface BlogPostProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 // This would typically come from a CMS or database
@@ -60,7 +60,8 @@ const blogPosts = {
 };
 
 export async function generateMetadata({ params }: BlogPostProps): Promise<Metadata> {
-  const post = blogPosts[params.slug as keyof typeof blogPosts];
+  const resolvedParams = await params;
+  const post = blogPosts[resolvedParams.slug as keyof typeof blogPosts];
   
   if (!post) {
     return {
@@ -91,8 +92,9 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
   };
 }
 
-export default function BlogPost({ params }: BlogPostProps) {
-  const post = blogPosts[params.slug as keyof typeof blogPosts];
+export default async function BlogPost({ params }: BlogPostProps) {
+  const resolvedParams = await params;
+  const post = blogPosts[resolvedParams.slug as keyof typeof blogPosts];
 
   if (!post) {
     return (
@@ -112,7 +114,7 @@ export default function BlogPost({ params }: BlogPostProps) {
         type="article"
         publishedTime={post.publishedTime}
         modifiedTime={post.modifiedTime}
-        url={`/blog/${params.slug}`}
+        url={`/blog/${resolvedParams.slug}`}
       />
       
       <header className="mb-8">
