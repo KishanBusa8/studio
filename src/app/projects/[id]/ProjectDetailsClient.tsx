@@ -38,7 +38,7 @@ const getTechIcon = (tech: string) => {
 export default function ProjectDetailsClient({ project }: ProjectDetailsClientProps) {
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
-  
+
   const galleryImages: ProjectImage[] = project.gallery ?? [];
   const projectLinks = project.links ?? [];
 
@@ -57,14 +57,14 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
           startIndex={selectedIndex}
         />
       )}
-      
+
       <div className="bg-background min-h-screen animate-fade-in">
         {/* Background Pattern */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-50"></div>
-        
+
         <div className="container mx-auto px-4 py-12 md:py-20 relative z-10">
           <div className="max-w-5xl mx-auto">
-            
+
             {/* Back Button */}
             <Button variant="ghost" asChild className="mb-8 group hover:bg-primary/10">
               <Link href="/#projects">
@@ -79,19 +79,19 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
                 <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                   {project.title}
                 </h1>
-                
+
                 <p className="text-xl text-muted-foreground mb-6 max-w-3xl">
                   {project.description}
                 </p>
-                
+
                 {/* Technology Stack */}
                 <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-8">
                   {project.technologies.map((tech) => {
                     const TechIcon = getTechIcon(tech);
                     return (
-                      <Badge 
-                        key={tech} 
-                        variant="secondary" 
+                      <Badge
+                        key={tech}
+                        variant="secondary"
                         className="font-body bg-primary/10 text-primary hover:bg-primary/20 transition-colors duration-200 flex items-center gap-1"
                       >
                         <TechIcon className="w-3 h-3" />
@@ -107,7 +107,7 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
                 <Card className="overflow-hidden border-0 shadow-xl bg-card/50 backdrop-blur-sm">
                   <CardHeader>
                     <CardTitle className="text-2xl font-bold text-primary flex items-center gap-2">
-                      <Image 
+                      <Image
                         src={project.imageUrl}
                         alt={project.title}
                         width={32}
@@ -120,12 +120,12 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
                   <CardContent>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                       {galleryImages.map((image, index) => (
-                        <div 
-                          key={index} 
+                        <div
+                          key={index}
                           className="relative aspect-video rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer group border border-border/50 hover:border-primary/30"
                           onClick={() => openGallery(index)}
                         >
-                          <Image 
+                          <Image
                             src={image.url}
                             alt={`${project.title} - ${image.hint || `Screenshot ${index + 1}`}`}
                             layout="fill"
@@ -149,7 +149,7 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
                   </CardContent>
                 </Card>
               )}
-              
+
               {/* Project Details */}
               <div className="grid lg:grid-cols-3 gap-8">
                 {/* Main Content */}
@@ -217,17 +217,16 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
                           const Icon = getLinkIcon(link.name);
                           const isPrimary = link.name.toLowerCase() !== 'github' && link.name.toLowerCase() !== 'company';
                           return (
-                            <Button 
-                              key={link.id} 
-                              asChild 
-                              size="lg" 
-                              variant={isPrimary ? "default" : "outline"} 
-                              className={`w-full justify-start ${
-                                !isPrimary ? 'border-accent text-accent hover:bg-accent hover:text-accent-foreground' : ''
-                              }`}
+                            <Button
+                              key={link.id}
+                              asChild
+                              size="lg"
+                              variant={isPrimary ? "default" : "outline"}
+                              className={`w-full justify-start ${!isPrimary ? 'border-accent text-accent hover:bg-accent hover:text-accent-foreground' : ''
+                                }`}
                             >
                               <Link href={link.url} target="_blank" rel="noopener noreferrer">
-                                <Icon className="mr-2 w-4 h-4" /> 
+                                <Icon className="mr-2 w-4 h-4" />
                                 {link.name}
                               </Link>
                             </Button>
@@ -270,12 +269,12 @@ export default function ProjectDetailsClient({ project }: ProjectDetailsClientPr
                     Let's discuss how we can work together on similar projects or explore new opportunities.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <Button size="lg" asChild className="bg-primary hover:bg-primary/90">
+                    <Button size="lg" asChild>
                       <Link href="/#contact">
                         Get In Touch
                       </Link>
                     </Button>
-                    <Button variant="outline" size="lg" asChild className="border-accent text-accent hover:bg-accent hover:text-accent-foreground">
+                    <Button variant="outline" size="lg" asChild className="border-accent text-accent hover:bg-accent !hover:text-white">
                       <Link href="/#projects">
                         View More Projects
                       </Link>
